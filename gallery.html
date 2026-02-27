@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گیلری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" data-i18n="logo">جامعہ انوار العلوم</div>
+        <nav>
+            <a href="index.html" data-i18n="navHome">صفحہ اول</a>
+            <a href="about.html" data-i18n="navAbout">ہمارے بارے میں</a>
+            <a href="courses.html" data-i18n="navCourses">کورسز</a>
+            <a href="books.html" data-i18n="navBooks">کتب خانہ</a>
+            <a href="gallery.html" data-i18n="navGallery">گیلری</a>
+            <a href="admission.html" data-i18n="navAdmission">داخلہ</a>
+            <select class="lang-select" onchange="setLanguage(this.value)">
+                <option value="ur">اردو</option>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+            </select>
+        </nav>
+    </header>
+
+    <section class="page">
+        <h2 data-i18n="galleryTitle">تصویری گیلری</h2>
+        <div class="card" data-i18n="galleryText">تصاویر جلد اپلوڈ کی جائیں گی</div>
+    </section>
+
+    <footer data-i18n="footerText">
+        © 2026 جامعہ انوار العلوم
+    </footer>
+
+    <script src="language.js"></script>
+</body>
+
+</html>

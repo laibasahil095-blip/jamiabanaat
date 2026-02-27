@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حدیث سرچ سسٹم - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: right;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid var(--secondary-color);
+            border-radius: 30px;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 20px;
+        }
+
+        .hadith-result {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .hadith-result h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .hadith-result p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">جامعہ انوار العلوم</div>
+        <nav>
+            <a href="index.html">صفحہ اول</a>
+            <a href="quran.html">قرآن پاک</a>
+            <a href="books.html">کتب خانہ</a>
+            <a href="hadith.html">احادیث</a>
+            <a href="admission.html">داخلہ</a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <h1 class="reveal">حدیث مبارکہ تلاش کریں</h1>
+
+        <div class="search-container reveal">
+            <input type="text" id="searchInput" class="search-box"
+                placeholder="حدیث تلاش کریں (مثلاً: نماز، روزہ، علم)..." onkeyup="searchHadith()">
+
+            <div id="results">
+                <!-- Results will appear here -->
+                <div class="hadith-result">
+                    <h3>صحیح بخاری: حدیث نمبر 1</h3>
+                    <p>"اعمال کا دارومدار نیتوں پر ہے۔"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 جامعہ انوار العلوم
+    </footer>
+
+    <script>
+        const hadiths = [
+            { id: 1, source: "صحیح بخاری", text: "اعمال کا دارومدار نیتوں پر ہے۔", keyword: "نیت اعمال" },
+            { id: 2, source: "صحیح مسلم", text: "پاکیزگی نصف ایمان ہے۔", keyword: "صفائی پاکیزگی ایمان" },
+            { id: 3, source: "جامع ترمذی", text: "تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔", keyword: "قرآن علم تعلیم" },
+            { id: 4, source: "صحیح بخاری", text: "نماز دین کا ستون ہے۔", keyword: "نماز عبادت" },
+            { id: 5, source: "سنن ابی داؤد", text: "بہترین صدقہ پانی پلانا ہے۔", keyword: "صدقہ پانی خیرات" }
+        ];
+
+        function searchHadith() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            const filtered = hadiths.filter(h =>
+                h.text.includes(query) || h.source.includes(query) || h.keyword.includes(query)
+            );
+
+            if (filtered.length > 0) {
+                filtered.forEach(h => {
+                    resultsDiv.innerHTML += `
+                        <div class="hadith-result">
+                            <h3>${h.source}: حدیث نمبر ${h.id}</h3>
+                            <p>"${h.text}"</p>
+                        </div>
+                    `;
+                });
+            } else {
+                resultsDiv.innerHTML = '<p style="text-align:center;">کوئی نتیجہ نہیں ملا۔</p>';
+            }
+        }
+
+        // Reveal animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+
+</html>

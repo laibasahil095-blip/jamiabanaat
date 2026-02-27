@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تلاوت قرآن پاک - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .player-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .surah-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+            text-align: right;
+            border-top: 1px solid var(--secondary-color);
+            padding-top: 15px;
+        }
+
+        .surah-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .surah-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .surah-item.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .audio-info {
+            margin-bottom: 15px;
+        }
+
+        #audioPlayer {
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">جامعہ انوار العلوم</div>
+        <nav>
+            <a href="index.html">صفحہ اول</a>
+            <a href="quran.html">قرآن پاک</a>
+            <a href="books.html">کتب خانہ</a>
+            <a href="hadith.html">احادیث</a>
+            <a href="admission.html">داخلہ</a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <h1 class="reveal">تلاوت قرآن پاک</h1>
+
+        <div class="player-container reveal">
+            <div class="audio-info">
+                <h2 id="currentSurah">سورۃ منتخب کریں</h2>
+                <p id="currentReader">مکی سدیس / الشریم</p>
+            </div>
+
+            <audio id="audioPlayer" controls>
+                Your browser does not support the audio element.
+            </audio>
+
+            <div class="surah-list" id="surahList">
+                <!-- Surahs will be loaded here -->
+                <div class="surah-item" onclick="playSurah('001', 'سورۃ الفاتحہ')">
+                    <span>1. سورۃ الفاتحہ</span>
+                    <i class="play-icon">▶</i>
+                </div>
+                <div class="surah-item" onclick="playSurah('002', 'سورۃ البقرہ')">
+                    <span>2. سورۃ البقرہ</span>
+                    <i class="play-icon">▶</i>
+                </div>
+                <div class="surah-item" onclick="playSurah('036', 'سورۃ یس')">
+                    <span>36. سورۃ یس</span>
+                    <i class="play-icon">▶</i>
+                </div>
+                <!-- Add more as needed or fetch from API -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 جامعہ انوار العلوم
+    </footer>
+
+    <script>
+        function playSurah(id, name) {
+            const player = document.getElementById('audioPlayer');
+            const title = document.getElementById('currentSurah');
+            const items = document.querySelectorAll('.surah-item');
+
+            // Remove active class from all
+            items.forEach(item => item.classList.remove('active'));
+
+            // Find and set active
+            event.currentTarget.classList.add('active');
+
+            // Set source and play
+            const url = `https://server8.mp3quran.net/sds/${id}.mp3`;
+            player.src = url;
+            title.innerText = name;
+            player.play();
+        }
+
+        // Reveal animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+
+</html>

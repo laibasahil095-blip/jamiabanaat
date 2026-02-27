@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" data-i18n="logo">جامعہ انوار العلوم</div>
+        <nav>
+            <a href="index.html" data-i18n="navHome">صفحہ اول</a>
+            <a href="about.html" data-i18n="navAbout">ہمارے بارے میں</a>
+            <a href="courses.html" data-i18n="navCourses">کورسز</a>
+            <a href="quran.html">قرآن پاک</a>
+            <a href="books.html" data-i18n="navBooks">کتب خانہ</a>
+            <a href="hadith.html">احادیث</a>
+            <a href="gallery.html" data-i18n="navGallery">گیلری</a>
+            <a href="admission.html" data-i18n="navAdmission">داخلہ</a>
+            <a href="admin.html" style="color:var(--secondary-color)">ایڈمن</a>
+            <select class="lang-select" onchange="setLanguage(this.value)">
+                <option value="ur">اردو</option>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+            </select>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 data-i18n="heroTitle" class="reveal">جامعہ انوار العلوم قاسمیہ للبنات</h1>
+        <p data-i18n="heroText" class="reveal">خواتین کی دینی تعلیم کے لیے جدید اسلامی درسگاہ</p>
+    </section>
+
+    <section class="page">
+        <div class="card reveal">
+            <h2 data-i18n="welcomeTitle">جامعہ انوار العلوم میں خوش آمدید</h2>
+            <p data-i18n="welcomeText">ہمارا مقصد خواتین کو دین اسلام کی صحیح تعلیمات سے روشناس کروانا اور ان کی اخلاقی
+                تربیت کرنا ہے۔</p>
+            <a href="about.html" class="btn" data-i18n="readMore">مزید پڑھیں</a>
+        </div>
+    </section>
+
+    <footer data-i18n="footerText">
+        © 2026 جامعہ انوار العلوم
+    </footer>
+
+    <script src="language.js"></script>
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+
+</html>
+
+</html>
